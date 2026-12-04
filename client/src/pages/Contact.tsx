@@ -147,7 +147,7 @@ const Contact = () => {
                     <div>
                       <h3 className="text-xl font-montserrat font-semibold mb-2">SERVICE TIMES</h3>
                       <p className="mb-1"><strong>Sunday Services:</strong> 10:00 AM - 12:00 PM</p>
-                      <p><strong>Wednesday Bible Study:</strong> 7:00 PM</p>
+                      <p><strong>Wednesday Midweek Service:</strong> 7:00 PM</p>
                     </div>
                   </div>
                   

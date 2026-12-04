@@ -2,12 +2,10 @@ import Hero from '@/components/home/Hero';
 import Welcome from '@/components/home/Welcome';
 import MissionVision from '@/components/home/MissionVision';
 import Leadership from '@/components/home/Leadership';
-import Community from '@/components/home/Community';
 import Organizations from '@/components/home/Organizations';
 import Events from '@/components/home/Events';
 import Sermons from '@/components/home/Sermons';
 import LifeCollage from '@/components/home/LifeCollage';
-import MovingGallery from '@/components/home/MovingGallery';
 import { Helmet } from 'react-helmet';
 
 const Home = () => {
@@ -21,13 +19,11 @@ const Home = () => {
         <Hero />
         <Welcome />
         <MissionVision />
-        <Leadership />
         <Events />
-        <Community />
+        <Leadership />
         <Organizations />
         <Sermons />
         <LifeCollage />
-        <MovingGallery />
       </div>
     </>
   );

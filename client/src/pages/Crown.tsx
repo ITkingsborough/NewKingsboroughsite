@@ -399,54 +399,6 @@ const Crown = () => {
                 and make a real impact.
               </p>
 
-              <div className="space-y-6">
-                <div className="flex items-start">
-                  <div className="w-12 h-12 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mr-4">
-                    <Music className="w-6 h-6 text-deepPurple" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-montserrat font-semibold text-deepPurple mb-2">
-                      Monthly Worship Night
-                    </h3>
-                    <p className="text-gray-600">
-                      Last Friday of every month at 7:00 PM
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="w-12 h-12 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mr-4">
-                    <Users className="w-6 h-6 text-deepPurple" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-montserrat font-semibold text-deepPurple mb-2">
-                      Weekly Life Groups
-                    </h3>
-                    <p className="text-gray-600">
-                      Various times and locations throughout the week
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start">
-                  <div className="w-12 h-12 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mr-4">
-                    <BookOpen className="w-6 h-6 text-deepPurple" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-montserrat font-semibold text-deepPurple mb-2">
-                      Location
-                    </h3>
-                    <p className="text-gray-600">
-                      Kingsborough Church
-                      <br />
-                      No. 4 New Windsor Street
-                      <br />
-                      Uxbridge, UB8 2TU
-                    </p>
-                  </div>
-                </div>
-              </div>
-
               <div className="mt-8">
                 <a href="/contact" className="btn-primary">
                   Get Connected
@@ -488,7 +440,7 @@ const Crown = () => {
               lasting friendships, and live with purpose.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="/contact" className="btn-secondary">
+              <a href="/contact" className="btn-primary">
                 Contact Us
               </a>
               <a href="/about" className="btn-outline-white">

@@ -46,7 +46,7 @@ const Giving = () => {
               viewport={{ once: true, amount: 0.3 }}
               variants={slideUp()}
             >
-              <blockquote className="font-playfair text-2xl md:text-3xl text-deepPurple italic mb-4">
+              <blockquote className="font-montserrat text-2xl md:text-3xl text-deepPurple italic mb-4">
                 "Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver."
               </blockquote>
               <p className="text-lg font-montserrat text-gray-600">2 Corinthians 9:7</p>

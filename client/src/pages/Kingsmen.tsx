@@ -42,7 +42,7 @@ const Kingsmen = () => {
         data-nav-theme="dark"
         className="relative h-[75vh] min-h-[560px] md:h-screen flex items-center justify-center bg-cover bg-[position:40%_50%] md:bg-[position:50%_50%] bg-scroll md:bg-fixed"
         style={{
-          backgroundImage: `url('/uploads/gallery/Kingsmen.png')`,
+          backgroundImage: `linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/uploads/gallery/KINGSMEN/Kingsmen%203.jpeg')`,
         }}
       >
         <div className="text-center text-white px-4 max-w-4xl mx-auto">
@@ -100,8 +100,8 @@ const Kingsmen = () => {
               className="relative"
             >
               <img 
-                src="/uploads/gallery/Kingsmen.png" 
-                alt="Men in prayer and fellowship" 
+                src="/uploads/gallery/KINGSMEN/Kingsmen%201.jpeg" 
+                alt="Kingsmen together at a padel sports event" 
                 className="rounded-lg shadow-xl w-full"
               />
             </motion.div>
@@ -251,7 +251,7 @@ const Kingsmen = () => {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 gap-6">
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -260,9 +260,9 @@ const Kingsmen = () => {
               className="relative group overflow-hidden rounded-lg shadow-lg"
             >
               <img 
-                src="/uploads/gallery/IMG_7832.JPG" 
-                alt="Kingsmen Fellowship Meeting" 
-                className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                src="/uploads/gallery/KINGSMEN/Kingsmen%203.jpeg" 
+                alt="Kingsmen brotherhood gathering" 
+                className="w-full aspect-[3/2] object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <div className="absolute bottom-4 left-4 text-white">
@@ -280,14 +280,14 @@ const Kingsmen = () => {
               className="relative group overflow-hidden rounded-lg shadow-lg"
             >
               <img 
-                src="/uploads/gallery/prayer22.jpg" 
-                alt="Kingsmen Bible Study" 
-                className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                src="/uploads/gallery/KINGSMEN/Kingsmen%204.jpeg" 
+                alt="Kingsmen sharing a meal together" 
+                className="w-full aspect-[3/2] object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <div className="absolute bottom-4 left-4 text-white">
-                  <h3 className="font-semibold">Bible Study</h3>
-                  <p className="text-sm opacity-90">Growing in God's Word together</p>
+                  <h3 className="font-semibold">Fellowship Meals</h3>
+                  <p className="text-sm opacity-90">Sharing a meal together</p>
                 </div>
               </div>
             </motion.div>
@@ -300,14 +300,14 @@ const Kingsmen = () => {
               className="relative group overflow-hidden rounded-lg shadow-lg"
             >
               <img 
-                src="/uploads/gallery/16a79bb9-e14d-4375-9610-73efa97e6223.jpg" 
-                alt="Kingsmen Service Project" 
-                className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                src="/uploads/gallery/KINGSMEN/Kingsmen%205.jpeg" 
+                alt="Kingsmen enjoying lunch together" 
+                className="w-full aspect-[3/2] object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <div className="absolute bottom-4 left-4 text-white">
-                  <h3 className="font-semibold">Service Project</h3>
-                  <p className="text-sm opacity-90">Serving our community together</p>
+                  <h3 className="font-semibold">Brotherhood Lunch</h3>
+                  <p className="text-sm opacity-90">Building friendships that last</p>
                 </div>
               </div>
             </motion.div>
@@ -316,13 +316,13 @@ const Kingsmen = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
-              variants={slideUp(0.4)}
+              variants={slideUp(0.3)}
               className="relative group overflow-hidden rounded-lg shadow-lg"
             >
               <img 
-                src="/uploads/gallery/HOP2.JPG" 
-                alt="Kingsmen Sports Event" 
-                className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                src="/uploads/gallery/KINGSMEN/Kingsmen%201.jpeg" 
+                alt="Kingsmen at a padel sports event" 
+                className="w-full aspect-[3/2] object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <div className="absolute bottom-4 left-4 text-white">
@@ -332,25 +332,6 @@ const Kingsmen = () => {
               </div>
             </motion.div>
 
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={slideUp(0.5)}
-              className="relative group overflow-hidden rounded-lg shadow-lg"
-            >
-              <img 
-                src="/uploads/gallery/2b96f7e5-3a83-42bb-bf84-c08bf9d69203.jpg" 
-                alt="Kingsmen Annual Retreat" 
-                className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="absolute bottom-4 left-4 text-white">
-                  <h3 className="font-semibold">Annual Retreat</h3>
-                  <p className="text-sm opacity-90">Spiritual renewal and growth</p>
-                </div>
-              </div>
-            </motion.div>
           </div>
 
           <motion.div
@@ -392,52 +373,6 @@ const Kingsmen = () => {
                 where men support each other in faith and life.
               </p>
               
-              <div className="space-y-6">
-                <div className="flex items-start">
-                  <div className="w-12 h-12 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mr-4">
-                    <Users className="w-6 h-6 text-deepPurple" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-montserrat font-semibold text-deepPurple mb-2">
-                      Monthly Brotherhood Meeting
-                    </h3>
-                    <p className="text-gray-600">
-                      First Saturday of every month at 8:00 AM
-                    </p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start">
-                  <div className="w-12 h-12 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mr-4">
-                    <BookOpen className="w-6 h-6 text-deepPurple" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-montserrat font-semibold text-deepPurple mb-2">
-                      Weekly Bible Study
-                    </h3>
-                    <p className="text-gray-600">
-                      Every Tuesday at 7:30 PM
-                    </p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start">
-                  <div className="w-12 h-12 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mr-4">
-                    <Compass className="w-6 h-6 text-deepPurple" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-montserrat font-semibold text-deepPurple mb-2">
-                      Location
-                    </h3>
-                    <p className="text-gray-600">
-                      Kingsborough Church<br />
-                      No. 4 New Windsor Street<br />
-                      Uxbridge, UB8 2TU
-                    </p>
-                  </div>
-                </div>
-              </div>
-              
               <div className="mt-8">
                 <a 
                   href="/contact" 
@@ -456,8 +391,8 @@ const Kingsmen = () => {
               className="relative"
             >
               <img 
-                src="/uploads/gallery/67993630bb7f463a5b9c6b0a_worship-672c02982a03e589238fc443_62f285c4f9aa3441840257d6_nathan-mullet-pmiW630yDPE-unsplash.jpeg" 
-                alt="Men in prayer" 
+                src="/uploads/gallery/KINGSMEN/Kingsmen%202.jpeg" 
+                alt="Kingsmen enjoying a social night together" 
                 className="rounded-lg shadow-xl w-full"
               />
             </motion.div>
@@ -484,7 +419,7 @@ const Kingsmen = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
                 href="/contact" 
-                className="btn-secondary"
+                className="btn-primary"
               >
                 Contact Us
               </a>

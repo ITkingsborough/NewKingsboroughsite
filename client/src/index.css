@@ -22,6 +22,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Bebas Neue', sans-serif !important;
+    font-weight: 400 !important;
+    font-synthesis: none;
     letter-spacing: 0.08em;
   }
 
@@ -47,6 +49,10 @@
 
   .btn-outline {
     @apply border-2 border-gold text-gold font-montserrat font-medium px-6 py-3 rounded transition-all duration-300 hover:bg-gold hover:text-white hover:shadow-md;
+  }
+
+  .btn-outline-white {
+    @apply inline-block border-2 border-white text-white font-montserrat font-medium px-6 py-3 rounded transition-colors duration-300 hover:bg-white hover:text-deepPurple;
   }
 
   .parallax {

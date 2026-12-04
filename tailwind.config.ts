@@ -8,7 +8,7 @@ export default {
       fontFamily: {
         'bebas': ['Bebas Neue', 'sans-serif'],
         'montserrat': ['Montserrat', 'sans-serif'],
-        'anton': ['Anton', 'sans-serif'],
+        'sans': ['Montserrat', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",

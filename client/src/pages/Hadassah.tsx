@@ -1,9 +1,39 @@
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet";
-import { slideUp, staggerContainer } from "@/lib/animations";
-import { useState, useEffect } from "react";
+import { slideUp } from "@/lib/animations";
+import { useState, useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  Users,
+  Heart,
+  BookOpen,
+  HandHelping,
+  Flame,
+  Coffee,
+  Sprout,
+  Calendar,
+} from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Hadassah = () => {
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!heroRef.current) return;
+
+    gsap.to(heroRef.current, {
+      backgroundPosition: "50% 100%",
+      ease: "none",
+      scrollTrigger: {
+        trigger: heroRef.current,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true,
+      },
+    });
+  }, []);
   // Slideshow images for Our Purpose section
   const purposeImages = [
     {
@@ -45,78 +75,56 @@ const Hadassah = () => {
           content="Join Hadassah, the vibrant women's ministry at Kingsborough Church. Empowering women through fellowship, prayer, and spiritual growth."
         />
       </Helmet>
-      <div className="pt-24">
+      <div className="min-h-screen">
         {/* Hero Section */}
         <section
+          ref={heroRef}
           data-nav-theme="dark"
-          className="relative h-96 md:h-[500px] flex items-center parallax bg-[position:45%_50%] md:bg-[position:center]"
+          className="relative h-[75vh] min-h-[560px] md:h-screen flex items-center justify-center bg-cover bg-[position:45%_50%] md:bg-[position:50%_50%] bg-scroll md:bg-fixed"
           style={{
-            backgroundImage: `url('/uploads/gallery/WhatsApp%20Image%202025-08-07%20at%2011.33.15.jpg')`,
+            backgroundImage: `linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/uploads/gallery/WhatsApp%20Image%202025-08-07%20at%2011.33.15.jpg')`,
           }}
         >
-          <div className="absolute inset-0 overlay-lilac"></div>
-          <div className="container mx-auto px-4 lg:px-8 z-10">
-            <motion.div
+          <div className="text-center text-white px-4 max-w-4xl mx-auto">
+            <motion.h1
               initial="hidden"
               animate="visible"
               variants={slideUp()}
-              className="max-w-4xl"
+              className="text-5xl md:text-7xl font-montserrat font-bold mb-6"
             >
-              <h1 className="text-5xl md:text-6xl font-montserrat font-bold text-white mb-6 tracking-tight text-shadow">
-                Hadassah
-              </h1>
-              <p className="text-2xl text-white opacity-90 font-light mb-4">
-                Women's Ministry
-              </p>
-              <p className="text-xl text-white opacity-80 max-w-3xl">
-                Empowering women through faith, fellowship, and spiritual growth
-                in the heart of our community
-              </p>
-            </motion.div>
+              Hadassah
+            </motion.h1>
+            <motion.p
+              initial="hidden"
+              animate="visible"
+              variants={slideUp(0.2)}
+              className="text-xl md:text-2xl font-light leading-relaxed"
+            >
+              Women's ministry empowering women through faith, fellowship, and
+              spiritual growth
+            </motion.p>
           </div>
         </section>
+
 
         {/* About Hadassah Section */}
         <section className="py-20 bg-white">
           <div className="container mx-auto px-4 lg:px-8">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={staggerContainer()}
-              className="max-w-4xl mx-auto text-center"
-            >
-              <motion.h2
-                variants={slideUp()}
-                className="text-4xl md:text-5xl font-montserrat font-bold mb-8 text-deepPurple"
-              >
-                About Hadassah
-              </motion.h2>
-              <motion.p
-                variants={slideUp(0.1)}
-                className="text-xl leading-relaxed mb-12 text-gray-700"
-              >
-               Hadassah is Kingsborough’s vibrant women’s ministry, named after the biblical Queen Esther, whose Hebrew name was Hadassah. Inspired by her courage and purpose, we believe every woman is uniquely placed “for such a time as this” to make a meaningful impact in God’s kingdom and our community.
-
-Through prayer, biblical teaching, mentoring and shared experiences, we bring women of all ages together to grow in faith, build lasting friendships and discover their God-given worth. We support one another through every season of life, encouraging each woman to develop her gifts and embrace who God has called her to be.
-              </motion.p>
-            </motion.div>
-
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
-                variants={slideUp()}
-                className="relative"
+                variants={slideUp(0.2)}
+                className="relative order-2"
               >
-                <div className="relative overflow-hidden rounded-lg shadow-lg">
+                <div className="relative overflow-hidden rounded-lg shadow-xl">
                   {purposeImages.map((image, index) => (
                     <motion.img
                       key={index}
                       src={image.src}
                       alt={image.alt}
-                      className="w-full h-80 object-cover"
+                      className="w-full h-80 md:h-[28rem] object-cover"
                       initial={{ opacity: 0 }}
                       animate={{
                         opacity: index === currentImageIndex ? 1 : 0,
@@ -155,38 +163,57 @@ Through prayer, biblical teaching, mentoring and shared experiences, we bring wo
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
-                variants={slideUp(0.2)}
-                className="space-y-6"
+                variants={slideUp()}
+                className="order-1"
               >
-                <h3 className="text-3xl font-montserrat font-bold text-deepPurple">
-                  Our Purpose
-                </h3>
-                <p className="text-lg text-gray-700 leading-relaxed">
-                   Hadassah offers a safe, nurturing space for women to grow in faith, build meaningful friendships and discover their God-given purpose. We believe in the power of sisterhood, walking together, encouraging one another and finding strength in Christ through every season of life.
+                <h2 className="text-4xl md:text-5xl font-montserrat font-bold mb-8 text-deepPurple">
+                  About Hadassah
+                </h2>
+                <p className="text-xl text-gray-700 leading-relaxed mb-6">
+                  Hadassah is Kingsborough’s vibrant women’s ministry, named
+                  after the biblical Queen Esther, whose Hebrew name was
+                  Hadassah. Inspired by her courage and purpose, we believe
+                  every woman is uniquely placed “for such a time as this” to
+                  make a meaningful impact in God’s kingdom and our community.
+                </p>
+                <p className="text-lg text-gray-600 leading-relaxed mb-8">
+                  Through prayer, biblical teaching, mentoring and shared
+                  experiences, we bring women of all ages together to grow in
+                  faith, build lasting friendships and discover their God-given
+                  worth. We support one another through every season of life,
+                  encouraging each woman to develop her gifts and embrace who
+                  God has called her to be.
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-start">
-                    <div className="w-6 h-6 rounded-full bg-gold flex items-center justify-center mr-3 mt-1">
-                      <i className="fas fa-heart text-white text-sm"></i>
+                    <div className="w-8 h-8 shrink-0 rounded-full bg-gold flex items-center justify-center mr-3">
+                      <Heart className="w-4 h-4 text-white" aria-hidden="true" />
                     </div>
-                    <p>
-                      <strong>Fellowship:</strong>Building authentic friendships where every woman feels welcomed, valued and supported.
+                    <p className="text-gray-600">
+                      <strong className="text-deepPurple">Fellowship:</strong>{" "}
+                      Building authentic friendships where every woman feels
+                      welcomed, valued and supported.
                     </p>
                   </div>
                   <div className="flex items-start">
-                    <div className="w-6 h-6 rounded-full bg-gold flex items-center justify-center mr-3 mt-1">
-                      <i className="fas fa-praying-hands text-white text-sm"></i>
+                    <div className="w-8 h-8 shrink-0 rounded-full bg-gold flex items-center justify-center mr-3">
+                      <Flame className="w-4 h-4 text-white" aria-hidden="true" />
                     </div>
-                    <p>
-                      <strong>Prayer:</strong> Standing together in prayer, interceding for one another and growing stronger in faith.
+                    <p className="text-gray-600">
+                      <strong className="text-deepPurple">Prayer:</strong>{" "}
+                      Standing together in prayer, interceding for one another
+                      and growing stronger in faith.
                     </p>
                   </div>
                   <div className="flex items-start">
-                    <div className="w-6 h-6 rounded-full bg-gold flex items-center justify-center mr-3 mt-1">
-                      <i className="fas fa-seedling text-white text-sm"></i>
+                    <div className="w-8 h-8 shrink-0 rounded-full bg-gold flex items-center justify-center mr-3">
+                      <Sprout className="w-4 h-4 text-white" aria-hidden="true" />
                     </div>
-                    <p>
-                      <strong>Growth:</strong>Encouraging spiritual maturity and personal development, helping every woman develop her gifts and become who God has called her to be.
+                    <p className="text-gray-600">
+                      <strong className="text-deepPurple">Growth:</strong>{" "}
+                      Encouraging spiritual maturity and personal development,
+                      helping every woman develop her gifts and become who God
+                      has called her to be.
                     </p>
                   </div>
                 </div>
@@ -220,15 +247,15 @@ Through prayer, biblical teaching, mentoring and shared experiences, we bring wo
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
                 variants={slideUp()}
-                className="bg-white rounded-lg shadow-lg p-8 text-center"
+                className="bg-white p-8 rounded-lg shadow-lg text-center hover:shadow-xl transition-shadow duration-300"
               >
-                <div className="w-16 h-16 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mx-auto mb-6">
-                  <i className="fas fa-users text-gold text-2xl"></i>
+                <div className="w-16 h-16 bg-deepPurple bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Users className="w-8 h-8 text-deepPurple" aria-hidden="true" />
                 </div>
-                <h3 className="text-2xl font-montserrat font-semibold mb-4 text-deepPurple">
+                <h3 className="text-2xl font-montserrat font-bold mb-4 text-deepPurple">
                   Monthly Gatherings
                 </h3>
-                <p className="text-gray-700 leading-relaxed">
+                <p className="text-gray-600 leading-relaxed">
                   Join us for inspiring monthly meetings featuring guest
                   speakers, worship, and fellowship. A time to be refreshed and
                   encouraged in your faith journey.
@@ -240,15 +267,15 @@ Through prayer, biblical teaching, mentoring and shared experiences, we bring wo
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
                 variants={slideUp(0.1)}
-                className="bg-white rounded-lg shadow-lg p-8 text-center"
+                className="bg-white p-8 rounded-lg shadow-lg text-center hover:shadow-xl transition-shadow duration-300"
               >
-                <div className="w-16 h-16 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mx-auto mb-6">
-                  <i className="fas fa-book-open text-gold text-2xl"></i>
+                <div className="w-16 h-16 bg-deepPurple bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <BookOpen className="w-8 h-8 text-deepPurple" aria-hidden="true" />
                 </div>
-                <h3 className="text-2xl font-montserrat font-semibold mb-4 text-deepPurple">
+                <h3 className="text-2xl font-montserrat font-bold mb-4 text-deepPurple">
                   Bible Study
                 </h3>
-                <p className="text-gray-700 leading-relaxed">
+                <p className="text-gray-600 leading-relaxed">
                   Dive deeper into God's Word through our weekly Bible study
                   sessions. Explore Scripture together and discover how it
                   applies to your daily life.
@@ -260,15 +287,15 @@ Through prayer, biblical teaching, mentoring and shared experiences, we bring wo
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
                 variants={slideUp(0.2)}
-                className="bg-white rounded-lg shadow-lg p-8 text-center"
+                className="bg-white p-8 rounded-lg shadow-lg text-center hover:shadow-xl transition-shadow duration-300"
               >
-                <div className="w-16 h-16 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mx-auto mb-6">
-                  <i className="fas fa-hands-helping text-gold text-2xl"></i>
+                <div className="w-16 h-16 bg-deepPurple bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <HandHelping className="w-8 h-8 text-deepPurple" aria-hidden="true" />
                 </div>
-                <h3 className="text-2xl font-montserrat font-semibold mb-4 text-deepPurple">
+                <h3 className="text-2xl font-montserrat font-bold mb-4 text-deepPurple">
                   Community Outreach
                 </h3>
-                <p className="text-gray-700 leading-relaxed">
+                <p className="text-gray-600 leading-relaxed">
                   Serve our community through various outreach programs, charity
                   drives, and volunteer opportunities. Making a difference
                   together in Jesus' name.
@@ -280,15 +307,15 @@ Through prayer, biblical teaching, mentoring and shared experiences, we bring wo
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
                 variants={slideUp(0.3)}
-                className="bg-white rounded-lg shadow-lg p-8 text-center"
+                className="bg-white p-8 rounded-lg shadow-lg text-center hover:shadow-xl transition-shadow duration-300"
               >
-                <div className="w-16 h-16 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mx-auto mb-6">
-                  <i className="fas fa-praying-hands text-gold text-2xl"></i>
+                <div className="w-16 h-16 bg-deepPurple bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Flame className="w-8 h-8 text-deepPurple" aria-hidden="true" />
                 </div>
-                <h3 className="text-2xl font-montserrat font-semibold mb-4 text-deepPurple">
+                <h3 className="text-2xl font-montserrat font-bold mb-4 text-deepPurple">
                   Prayer Ministry
                 </h3>
-                <p className="text-gray-700 leading-relaxed">
+                <p className="text-gray-600 leading-relaxed">
                   Experience the power of prayer through our dedicated prayer
                   times, prayer walks, and intercession sessions for our
                   families and community.
@@ -300,15 +327,15 @@ Through prayer, biblical teaching, mentoring and shared experiences, we bring wo
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
                 variants={slideUp(0.4)}
-                className="bg-white rounded-lg shadow-lg p-8 text-center"
+                className="bg-white p-8 rounded-lg shadow-lg text-center hover:shadow-xl transition-shadow duration-300"
               >
-                <div className="w-16 h-16 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mx-auto mb-6">
-                  <i className="fas fa-coffee text-gold text-2xl"></i>
+                <div className="w-16 h-16 bg-deepPurple bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Coffee className="w-8 h-8 text-deepPurple" aria-hidden="true" />
                 </div>
-                <h3 className="text-2xl font-montserrat font-semibold mb-4 text-deepPurple">
+                <h3 className="text-2xl font-montserrat font-bold mb-4 text-deepPurple">
                   Social Events
                 </h3>
-                <p className="text-gray-700 leading-relaxed">
+                <p className="text-gray-600 leading-relaxed">
                   Enjoy fun social gatherings, retreats, and special events
                   designed to build friendships and create lasting memories
                   together.
@@ -320,15 +347,15 @@ Through prayer, biblical teaching, mentoring and shared experiences, we bring wo
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
                 variants={slideUp(0.5)}
-                className="bg-white rounded-lg shadow-lg p-8 text-center"
+                className="bg-white p-8 rounded-lg shadow-lg text-center hover:shadow-xl transition-shadow duration-300"
               >
-                <div className="w-16 h-16 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mx-auto mb-6">
-                  <i className="fas fa-heart text-gold text-2xl"></i>
+                <div className="w-16 h-16 bg-deepPurple bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Heart className="w-8 h-8 text-deepPurple" aria-hidden="true" />
                 </div>
-                <h3 className="text-2xl font-montserrat font-semibold mb-4 text-deepPurple">
+                <h3 className="text-2xl font-montserrat font-bold mb-4 text-deepPurple">
                   Mentorship
                 </h3>
-                <p className="text-gray-700 leading-relaxed">
+                <p className="text-gray-600 leading-relaxed">
                   Connect with spiritual mothers and sisters who can guide,
                   support, and encourage you in your personal and spiritual
                   growth journey.
@@ -368,7 +395,7 @@ Through prayer, biblical teaching, mentoring and shared experiences, we bring wo
                 <img
                   src="/uploads/gallery/WhatsApp Image 2026-02-04 at 10.21.23.jpeg"
                   alt="Hadassah Fellowship Gathering"
-                  className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                  className="w-full aspect-[3/2] object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="absolute bottom-4 left-4 text-white">
@@ -390,7 +417,7 @@ Through prayer, biblical teaching, mentoring and shared experiences, we bring wo
                 <img
                   src="/uploads/gallery/WhatsApp Image 2026-02-04 at 10.21.26.jpeg"
                   alt="Hadassah Prayer Circle"
-                  className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                  className="w-full aspect-[3/2] object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="absolute bottom-4 left-4 text-white">
@@ -412,7 +439,7 @@ Through prayer, biblical teaching, mentoring and shared experiences, we bring wo
                 <img
                   src="/uploads/gallery/WhatsApp Image 2026-02-04 at 10.21.27.jpeg"
                   alt="Hadassah Bible Study"
-                  className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                  className="w-full aspect-[3/2] object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="absolute bottom-4 left-4 text-white">
@@ -434,7 +461,7 @@ Through prayer, biblical teaching, mentoring and shared experiences, we bring wo
                 <img
                   src="/uploads/gallery/WhatsApp Image 2026-02-04 at 10.21.28.jpeg"
                   alt="Hadassah Community Outreach"
-                  className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                  className="w-full aspect-[3/2] object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="absolute bottom-4 left-4 text-white">
@@ -486,48 +513,24 @@ Through prayer, biblical teaching, mentoring and shared experiences, we bring wo
 
                 <div className="space-y-6">
                   <div className="flex items-start">
-                    <div className="w-12 h-12 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mr-4">
-                      <i className="fas fa-calendar text-gold text-xl"></i>
+                    <div className="w-12 h-12 shrink-0 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mr-4">
+                      <Calendar className="w-6 h-6 text-deepPurple" aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-montserrat font-semibold mb-2">
-                        Monthly Meetings
+                      <h3 className="text-xl font-montserrat font-semibold text-deepPurple mb-2">
+                        Prayer Meeting
                       </h3>
-                      <p className="text-gray-700">
-                        First Saturday of every month at 10:00 AM
+                      <p className="text-gray-600">
+                        Every Friday from 7:00 PM – 7:30 PM via WhatsApp
                       </p>
                     </div>
                   </div>
+                </div>
 
-                  <div className="flex items-start">
-                    <div className="w-12 h-12 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mr-4">
-                      <i className="fas fa-book text-gold text-xl"></i>
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-montserrat font-semibold mb-2">
-                        Bible Study
-                      </h3>
-                      <p className="text-gray-700">
-                        Every Wednesday at 7:00 PM
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start">
-                    <div className="w-12 h-12 rounded-full bg-lilac bg-opacity-20 flex items-center justify-center mr-4">
-                      <i className="fas fa-map-marker-alt text-gold text-xl"></i>
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-montserrat font-semibold mb-2">
-                        Location
-                      </h3>
-                      <p className="text-gray-700">
-                        Kingsborough Church
-                        <br />
-                        No. 4 New Windsor Street, Uxbridge, UB8 2TU
-                      </p>
-                    </div>
-                  </div>
+                <div className="mt-8">
+                  <a href="/contact" className="btn-primary">
+                    Get Connected
+                  </a>
                 </div>
               </motion.div>
 
@@ -536,11 +539,12 @@ Through prayer, biblical teaching, mentoring and shared experiences, we bring wo
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
                 variants={slideUp(0.2)}
+                className="relative"
               >
                 <img
                   src="/uploads/gallery/WhatsApp Image 2026-02-04 at 10.21.26.jpeg"
                   alt="Women praying together"
-                  className="rounded-lg shadow-lg w-full"
+                  className="rounded-lg shadow-xl w-full"
                 />
               </motion.div>
             </div>
@@ -548,35 +552,28 @@ Through prayer, biblical teaching, mentoring and shared experiences, we bring wo
         </section>
 
         {/* Call to Action */}
-        <section className="py-20 bg-gradient-to-r from-lilac to-gold text-white">
+        <section className="py-20 bg-deepPurple text-white">
           <div className="container mx-auto px-4 lg:px-8 text-center">
             <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
               variants={slideUp()}
-              className="max-w-4xl mx-auto"
             >
               <h2 className="text-4xl md:text-5xl font-montserrat font-bold mb-6">
-                "For such a time as this"
+                Ready to Be a Part of Hadassah?
               </h2>
-              <p className="text-xl mb-8 opacity-90">
+              <p className="text-xl mb-8 max-w-2xl mx-auto">
                 Join a community of women who are passionate about growing in
                 faith, building relationships, and making a difference in the
-                world around them.
+                world around them, for such a time as this.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href="/contact"
-                  className="btn-secondary bg-white text-deepPurple hover:bg-gray-50"
-                >
-                  Get In Touch
+                <a href="/contact" className="btn-primary">
+                  Contact Us
                 </a>
-                <a
-                  href="#"
-                  className="btn-outline border-white text-white hover:bg-white hover:text-deepPurple"
-                >
-                  Learn More
+                <a href="/about" className="btn-outline-white">
+                  Learn More About Our Church
                 </a>
               </div>
             </motion.div>

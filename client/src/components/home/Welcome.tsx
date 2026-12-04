@@ -15,7 +15,7 @@ const serviceTimes = [
   {
     day: "Wednesday",
     services: [
-      { name: "Bible Study", time: "7:00PM - 8:30PM" }
+      { name: "Midweek Service (Bible Study, Worship & More)", time: "7:00PM - 8:30PM" }
     ]
   },
   {

@@ -97,7 +97,7 @@ const Footer = () => {
             <h3 className="text-gold font-montserrat font-semibold text-lg mb-4">Visit Us</h3>
             <p className="text-gray-300 mb-2">No. 4 New Windsor Street<br/>Uxbridge, UB8 2TU</p>
             <p className="text-gray-300 mb-4">
-              <strong>Sunday Services:</strong><br/>10:00 AM - 12:00 PM
+              <strong>Sunday Services:</strong><br/>Express Service: 8:30 AM - 9:30 AM<br/>Celebration Service: 10:00 AM - 12:00 PM
             </p>
             <p className="text-gray-300">
               <strong>Office Hours:</strong><br/>Mon-Fri: 9:00 AM - 6:00 PM

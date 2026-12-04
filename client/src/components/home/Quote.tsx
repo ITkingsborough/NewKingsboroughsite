@@ -60,7 +60,7 @@ const Quote = () => {
           <div className="flex flex-col md:flex-row items-center justify-center md:space-x-4">
             <blockquote 
               ref={quoteRef}
-              className="font-playfair text-xl md:text-3xl text-white italic text-shadow mb-2 md:mb-0"
+              className="font-montserrat text-xl md:text-3xl text-white italic text-shadow mb-2 md:mb-0"
             >
               "For where two or three gather in my name, there am I with them."
             </blockquote>
