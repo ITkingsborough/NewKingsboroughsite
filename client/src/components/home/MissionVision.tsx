@@ -4,7 +4,7 @@ import { slideUp } from "@/lib/animations";
 
 const MissionVision = () => {
   return (
-    <section data-nav-theme="light" className="bg-[#F7F5F0] py-16 md:py-20">
+    <section data-nav-theme="light" className="bg-white py-16 md:py-20">
       <div className="container mx-auto px-4 lg:px-8">
         <motion.div
           initial="hidden"
@@ -13,7 +13,7 @@ const MissionVision = () => {
           variants={slideUp()}
           className="max-w-7xl mx-auto text-center"
         >
-          <span className="inline-flex items-center px-4 py-2 mb-8 rounded-full border border-gold/40 text-gold text-xs font-montserrat font-semibold tracking-[0.2em] uppercase">
+          <span className="inline-flex items-center px-8 py-4 mb-10 rounded-full border border-gold/40 text-gold text-2xl font-montserrat font-semibold tracking-[0.2em] uppercase">
             Who We Are
           </span>
           <p className="relative z-10 font-bebas text-[30px] md:text-[44px] leading-relaxed tracking-[0.04em] text-gray-800 text-center">

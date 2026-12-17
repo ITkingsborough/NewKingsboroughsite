@@ -18,8 +18,8 @@ const Home = () => {
       <div>
         <Hero />
         <Welcome />
-        <MissionVision />
         <Events />
+        <MissionVision />
         <Leadership />
         <Organizations />
         <Sermons />

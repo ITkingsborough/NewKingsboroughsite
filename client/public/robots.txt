@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /cms/
+Disallow: /auth/
+Disallow: /direct-login
+Disallow: /api/
+
+Sitemap: https://kingsborough.org.uk/sitemap.xml

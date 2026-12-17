@@ -198,7 +198,7 @@ const Events = () => {
           viewport={{ once: true, amount: 0.1 }}
           variants={slideUp(0.2)}
         >
-          <Link href="/events" className="inline-block border-2 border-gold text-gold px-8 py-3 rounded-full hover:bg-gold hover:text-white transition-colors font-montserrat font-medium">
+          <Link href="/events" className="inline-block border-2 border-gold text-gold px-5 py-1.5 text-sm rounded-full hover:bg-gold hover:text-white transition-colors font-montserrat font-medium">
             View All Events
           </Link>
         </motion.div>

@@ -47,12 +47,17 @@ import { AuthProvider } from "@/hooks/use-auth";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { useEffect } from "react";
 import { useSmoothScroll } from "./hooks/use-smooth-scroll";
+import { trackPageView } from "@/lib/analytics";
 
 function App() {
   // Initialize smooth scrolling
   const [location] = useLocation();
   useSmoothScroll(location);
   
+  useEffect(() => {
+    trackPageView(location);
+  }, [location]);
+
   // Prevent Flash Of Unstyled Content (FOUC)
   useEffect(() => {
     document.documentElement.classList.add('is-loaded');

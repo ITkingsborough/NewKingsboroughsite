@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
+import { trackPageView } from '@/lib/analytics';
 
 const CookieConsent = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -19,6 +20,7 @@ const CookieConsent = () => {
 
   const acceptCookies = () => {
     localStorage.setItem('cookieConsent', 'accepted');
+    trackPageView(window.location.pathname);
     setIsVisible(false);
   };
 
